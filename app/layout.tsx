@@ -13,9 +13,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Divyanshu Prakash — Portfolio — AI, Backend & Robotics",
+  title: "Divyanshu Prakash — AI, Backend & Robotics",
   description:
-    "Portfolio of Divyanshu Prakash — Portfolio: backend AI systems, computer vision pipelines, autonomous robotics, and build notes.",
+    "Portfolio of Divyanshu Prakash: backend AI systems, computer vision pipelines, autonomous robotics, and build notes.",
 };
 
 export default function RootLayout({
