@@ -37,7 +37,7 @@ export const profile = {
   shortName: "Divyanshu",
   role: "building something",
   location: "Bengaluru · IST",
-  availability: "Available for collabs",
+  availability: "Open to collabs",
   responseNote: "Bengaluru · IST",
   email: "divyanshuprakash914@gmail.com",
   heroGreeting: "Hey, I'm Divyanshu.",
