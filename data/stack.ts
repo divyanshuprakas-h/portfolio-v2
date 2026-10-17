@@ -117,4 +117,17 @@ export const stackGroups: StackGroup[] = [
   },
 ];
 
-export const alsoFamiliarWith: string[] = [];
+export const alsoFamiliarWith: string[] = [
+  "C#",
+  "JavaScript",
+  "TypeScript",
+  "SQL",
+  "Bash",
+  "Docker",
+  "Flask",
+  "Django",
+  "GitHub Actions",
+  "OpenCV",
+  "MPU6050",
+  "SPI / I2C / UART",
+];
