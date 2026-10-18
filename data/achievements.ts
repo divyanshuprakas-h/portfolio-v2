@@ -70,6 +70,41 @@ export const memberships: MembershipItem[] = [
   },
 ];
 
-export const conferences: ConferenceItem[] = [];
+export const conferences: ConferenceItem[] = [
+  {
+    event: "openSUSE.Asia Summit 2026",
+    role: "Speaker · Linux Systems & Cloud-Native",
+    year: "Oct 2026",
+    location: "Yogyakarta, Indonesia",
+  },
+  {
+    event: "openSUSE India – Bengaluru Connect 2027",
+    role: "Organizer & Site Builder",
+    year: "Nov 2026",
+    location: "Bengaluru, India",
+  },
+  {
+    event: "ISRO IROC Autonomous Drone Track",
+    role: "Control, MAVLink & Optical Flow",
+    year: "May 2026",
+    location: "India",
+  },
+];
 
-export const highlights: HighlightItem[] = [];
+export const highlights: HighlightItem[] = [
+  {
+    title: "Kubernetes PRs #141898, #141877, #143211",
+    context: "DRA allocation fixes, API watch cache & scheduler reliability",
+    year: "2026",
+  },
+  {
+    title: "Mentored 60+ Engineering Students",
+    context: "4 universities · openSUSE packaging & Linux workshops",
+    year: "2026",
+  },
+  {
+    title: "100% DRC-Verified 4-Layer PCBs",
+    context: "35A STM32G071 ESC & STM32H743 Flight Controller",
+    year: "Nov 2026",
+  },
+];
