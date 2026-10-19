@@ -206,6 +206,71 @@ spi_tx_dma(frame_buf, 256);`,
       { stage: "Power stage", latency: "5V @ 3A", throughput: "3S–6S input", notes: "TPS54302 + TVS clamp" },
     ],
   },
+  {
+    slug: "zenith-os",
+    title: "ZenithOS — x86_64 Robotics OS",
+    kicker: "C · Limine · Ring 3",
+    category: "systems-kernel",
+    categoryLabel: "Systems & eBPF",
+    art: "kernel",
+    image: "/projects/zenith-os.png",
+    year: "2026",
+    dateLabel: "November 22, 2026",
+    readingTime: "7 min read",
+    status: "In progress",
+    featured: true,
+    hasGuide: true,
+    shortDescription: "64-bit freestanding C kernel with UART telemetry & Ring 3.",
+    guideSummary: "Freestanding x86_64 kernel on Limine with /dev/ttyS0 VFS & Device Studio.",
+    tags: ["C", "x86_64", "Limine"],
+    repoUrl: "https://github.com/divyanshuprakas-h/ZenithOS",
+    specs: [
+      { label: "Arch", value: "x86_64 (Limine)" },
+      { label: "Isolation", value: "Ring 3 User Mode" },
+      { label: "Serial", value: "16550A /dev/ttyS0" },
+      { label: "Toolchain", value: "Clang/LLVM + QEMU" },
+    ],
+    architectureFlow: ["Limine", "Kernel VFS", "Ring 3", "Device Studio"],
+    whatBroke:
+      "Unvalidated user pointers during early syscalls caused triple faults under QEMU; adding strict copy_from_user bounds checks and fault cleanup stabilized Ring 3.",
+    codeFile: "uart_16550.c",
+    codeLang: "C",
+    codeSnippet: `void uart_write_byte(uint8_t c) {
+  while ((inb(COM1_PORT + 5) & 0x20) == 0) {}
+  outb(COM1_PORT, c);
+}`,
+    sections: [
+      {
+        id: "kernel",
+        heading: "Safe Ring 3 & VFS boundaries",
+        body: "ZenithOS boots directly from the Limine protocol into a 64-bit freestanding kernel (~1,500+ lines of C and x86_64 assembly). The bitmap physical memory allocator reports all 2047 MB of guest RAM, sets up 4-level paging, and isolates user shell commands inside Ring 3 with validated copy_from_user/copy_to_user boundary checks.",
+      },
+      {
+        id: "studio",
+        heading: "Zenith Device Studio over UART",
+        body: "Instead of stopping at a blank VGA console, I built a 16550A COM1 serial driver exposed through /dev/ttyS0 in the VFS plus a minimalist framebuffer windowing shell (zenith$ help, mem, uname, about). Telemetry frames can stream straight over UART to host debugging tools.",
+      },
+      {
+        id: "next-kernel",
+        heading: "What remains: writable filesystem & SMP",
+        body: "QEMU boots reliably into the Ring 3 interactive shell, and PMM/VFS read primitives work. Still left to build: a writable initrd/ext2 storage driver, a preemptive APIC timer scheduler across multiple cores, and an ELF loader for standalone C robotics binaries.",
+      },
+    ],
+    completedItems: [
+      "Limine x86_64 bootloader handoff, GDT/IDT & 4-level paging",
+      "Bitmap PMM (2047 MB mapped), /dev/ttyS0 16550A UART & Ring 3 interactive shell",
+      "Safe copy_from_user / FD teardown tested inside QEMU + GDB",
+    ],
+    todoItems: [
+      "Add writable ext2 / FAT32 storage driver via AHCI or VirtIO-blk",
+      "Implement LAPIC timer preemptive multitasking & SMP core bring-up",
+      "Support loading standalone Ring 3 ELF binaries from disk",
+    ],
+    benchmarks: [
+      { stage: "QEMU boot to shell", latency: "< 400 ms", throughput: "Limine x86_64", notes: "GDB remote verified" },
+      { stage: "Serial /dev/ttyS0", latency: "115200 baud", throughput: "16550A UART", notes: "Bounded VFS ring buffer" },
+    ],
+  },
 ];
 
 export function getProjectBySlug(slug: string): ProjectItem | undefined {
