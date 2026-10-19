@@ -76,6 +76,70 @@ export const projectCategories: { id: "all" | ProjectCategory; label: string }[]
 ];
 
 export const projects: ProjectItem[] = [
+  {
+    slug: "custom-esc-35a",
+    title: "35A/45A 4-Layer BLDC ESC",
+    kicker: "KiCad 10 · 4-Layer PCB",
+    category: "pcb-hardware",
+    categoryLabel: "PCBs & Hardware",
+    art: "pcb-esc",
+    image: "/projects/custom-esc-35a.png",
+    year: "2026",
+    dateLabel: "November 12, 2026",
+    readingTime: "6 min read",
+    status: "In progress",
+    featured: true,
+    hasGuide: true,
+    shortDescription: "3S–6S BLDC ESC with STM32G071, FD6288Q & 6× 100A MOSFETs.",
+    guideSummary: "102-hour 4-layer 30×16mm BLDC ESC routed & DRC-verified in KiCad 10.",
+    tags: ["KiCad 10", "STM32G071", "4-Layer PCB"],
+    repoUrl: "https://github.com/divyanshuprakas-h/custom_esc_35a",
+    specs: [
+      { label: "MCU", value: "STM32G071KBT6 (64 MHz)" },
+      { label: "Power", value: "3S–6S · 35A / 45A" },
+      { label: "Driver", value: "FD6288Q + 6× DFN-8" },
+      { label: "DRC", value: "0 Errors · 4-Layer" },
+    ],
+    architectureFlow: ["3S–6S LiPo", "FD6288Q", "3-Phase Bridge", "BLDC Motor"],
+    whatBroke:
+      "Tight 30×16mm footprints forced switching high-current copper pours onto inner layers with via stitching to prevent thermal hotspots.",
+    codeFile: "esc_pwm.c",
+    codeLang: "C",
+    codeSnippet: `// Complementary 3-phase TIM1 deadtime setup on STM32G071
+TIM1->BDTR |= (0x18 << TIM_BDTR_DTG_Pos); // ~375ns deadtime
+TIM1->CCER |= TIM_CCER_CC1E | TIM_CCER_CC1NE;`,
+    sections: [
+      {
+        id: "layout",
+        heading: "4-layer stackup & high-current pours",
+        body: "Most off-the-shelf 4-in-1 ESCs hide how tight a 35A three-phase bridge gets when shrunk down to a single 30×16mm arm mount. I split the board into high-current top/bottom polygons for VBatt, GND, and phases A/B/C while reserving inner Signal/Ground layers for the STM32G071KBT6, FD6288Q gate drives, and differential INA180A1 Kelvin current sensing.",
+      },
+      {
+        id: "verification",
+        heading: "Gerber generation & DRC",
+        body: "Across 52 layout and schematic sessions (102 logged hours in KiCad 10), I checked clearances for 2oz outer copper, stitched high-current vias under every DFN-8 MOSFET drain pad, and exported manufacturing Gerbers, drill files, and centroid pick-and-place outputs with 0 DRC violations and 0 unconnected nets.",
+      },
+      {
+        id: "next-bringup",
+        heading: "What remains: fabrication & AM32 bench load",
+        body: "The electrical CAD stage is finished, so the next phase is ordering a 5-board panel with 2oz outer copper, reflowing the SMD power stage with hot air, flashing AM32 over SWD, and running a 35A continuous prop-load thermal soak before mounting four boards on an airframe.",
+      },
+    ],
+    completedItems: [
+      "Full schematic with STM32G071, FD6288Q gate driver & INA180A1 current sense",
+      "4-layer 30×16mm PCB routed with 0 KiCad DRC errors",
+      "Production Gerbers, drill files & BOM exported",
+    ],
+    todoItems: [
+      "Order 4-layer 2oz copper PCB fabrication & SMD stencil",
+      "Assemble board & flash AM32 bootloader over SWD",
+      "Run 35A continuous current & MOSFET thermal bench test",
+    ],
+    benchmarks: [
+      { stage: "Board footprint", latency: "30 × 16 mm", throughput: "4-Layer FR4", notes: "2oz outer copper target" },
+      { stage: "KiCad DRC check", latency: "0 errors", throughput: "0 unconnected", notes: "Gerbers & BOM ready" },
+    ],
+  },
 ];
 
 export function getProjectBySlug(slug: string): ProjectItem | undefined {
