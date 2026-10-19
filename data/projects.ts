@@ -140,6 +140,72 @@ TIM1->CCER |= TIM_CCER_CC1E | TIM_CCER_CC1NE;`,
       { stage: "KiCad DRC check", latency: "0 errors", throughput: "0 unconnected", notes: "Gerbers & BOM ready" },
     ],
   },
+  {
+    slug: "flight-controller-5in",
+    title: "5-Inch Wall-Inspection FC PCB",
+    kicker: "KiCad · STM32H743",
+    category: "pcb-hardware",
+    categoryLabel: "PCBs & Hardware",
+    art: "pcb-fc",
+    image: "/projects/flight-controller-5in.png",
+    year: "2026",
+    dateLabel: "November 11, 2026",
+    readingTime: "6 min read",
+    status: "In progress",
+    featured: true,
+    hasGuide: true,
+    shortDescription: "GPS-denied STM32H743VIT6 4-layer flight controller PCB.",
+    guideSummary: "480 MHz STM32H743 flight controller with dual-stage power & SPI Blackbox.",
+    tags: ["KiCad", "STM32H743", "4-Layer PCB"],
+    repoUrl: "https://github.com/divyanshuprakas-h/flight-controller-5in",
+    specs: [
+      { label: "MCU", value: "STM32H743VIT6 (480 MHz)" },
+      { label: "Flash", value: "W25Q128 (16 MB SPI)" },
+      { label: "Power", value: "TPS54302 + MIC5219" },
+      { label: "Protection", value: "SMBJ28A TVS Clamp" },
+    ],
+    architectureFlow: ["3S–6S + TVS", "TPS54302 5V", "MIC5219 3.3V", "H743 + Sensors"],
+    whatBroke:
+      "Shared switching rails introduced high-frequency ripple into analog gyro lines; isolating sensors behind a dedicated MIC5219-3.3 LDO cleaned up the noise floor.",
+    codeFile: "blackbox_spi.c",
+    codeLang: "C",
+    codeSnippet: `// W25Q128 SPI NOR Blackbox page write
+spi_cs_low();
+spi_tx(CMD_PAGE_PROGRAM);
+spi_tx_addr24(log_offset);
+spi_tx_dma(frame_buf, 256);`,
+    sections: [
+      {
+        id: "power",
+        heading: "Power protection & rail isolation",
+        body: "Facade and indoor structural inspection puts a 5-inch quad close to concrete walls where sudden throttle corrections dump regenerative voltage back onto VBAT. An SMBJ28A TVS clamp absorbs transients ahead of the TPS54302 synchronous 5V/3A buck, while a dedicated MIC5219-3.3 LDO feeds clean power solely to the ICM-42688-P IMU and DPS310 barometer.",
+      },
+      {
+        id: "compute",
+        heading: "480 MHz Cortex-M7 & Blackbox logging",
+        body: "Around the STM32H743VIT6 clocked by a 25 MHz crystal, the layout breaks out 16 MB of W25Q128 SPI NOR flash for blackbox logs, four DShot600 motor channels, dedicated forward ToF LiDAR and downward optical-flow ports, a high-speed MAVLink UART to a companion SBC, and a 2N7002 camera trigger.",
+      },
+      {
+        id: "next-fc",
+        heading: "What remains: target config & wall-standoff flight",
+        body: "The 4-layer board routing and 3D checks are complete; remaining work covers PCBA ordering, defining the pin-mapping target in ArduPilot/Betaflight, and verifying indoor position hold using the downward optical-flow + forward ToF pair.",
+      },
+    ],
+    completedItems: [
+      "4-layer STM32H743VIT6 schematic & PCB routing completed in KiCad",
+      "Dual-rail power tree (TVS + TPS54302 + MIC5219) and SPI Blackbox verified",
+      "Dedicated ToF LiDAR, Optical Flow & companion MAVLink headers routed",
+    ],
+    todoItems: [
+      "Fabricate prototype PCB & solder QFP/DFN sensor package",
+      "Write ArduPilot / Betaflight hwdef pin mapping & test IMU over SPI1",
+      "Hover-test indoor wall-standoff loop without GPS",
+    ],
+    benchmarks: [
+      { stage: "Core clock", latency: "480 MHz", throughput: "Cortex-M7", notes: "25 MHz HSE crystal" },
+      { stage: "Power stage", latency: "5V @ 3A", throughput: "3S–6S input", notes: "TPS54302 + TVS clamp" },
+    ],
+  },
 ];
 
 export function getProjectBySlug(slug: string): ProjectItem | undefined {
