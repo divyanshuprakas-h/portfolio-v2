@@ -271,6 +271,73 @@ spi_tx_dma(frame_buf, 256);`,
       { stage: "Serial /dev/ttyS0", latency: "115200 baud", throughput: "16550A UART", notes: "Bounded VFS ring buffer" },
     ],
   },
+  {
+    slug: "memstall-bpf",
+    title: "memstall-bpf — eBPF Profiler",
+    kicker: "Go · C (eBPF) · Kubernetes",
+    category: "systems-kernel",
+    categoryLabel: "Systems & eBPF",
+    art: "ebpf",
+    image: "/projects/memstall-bpf.png",
+    year: "2026",
+    dateLabel: "November 16, 2026",
+    readingTime: "6 min read",
+    status: "In progress",
+    featured: true,
+    hasGuide: true,
+    shortDescription: "Microsecond PCIe & L3 cache contention profiler via eBPF.",
+    guideSummary: "Diagnosing silent noisy-neighbor memory bus stalls in Linux & Kubernetes.",
+    tags: ["Go", "C / eBPF", "Linux"],
+    repoUrl: "https://github.com/divyanshuprakas-h/memstall-bpf",
+    specs: [
+      { label: "Probe", value: "eBPF CO-RE" },
+      { label: "Control Plane", value: "Go Ringbuf" },
+      { label: "Focus", value: "L3 & PCIe Stalls" },
+      { label: "Target", value: "K8s SIG Node / DRA" },
+    ],
+    architectureFlow: ["PMU / Tracepoint", "eBPF CO-RE", "Ringbuf", "Go Profiler"],
+    whatBroke:
+      "Per-event userspace perf copies choked high-frequency workloads; switching to eBPF CO-RE ring buffers with in-kernel histograms cut profiler overhead under 1%.",
+    codeFile: "memstall.bpf.c",
+    codeLang: "C",
+    codeSnippet: `SEC("tp_btf/sched_switch")
+int BPF_PROG(handle_switch, bool preempt, struct task_struct *prev) {
+  u64 ns = bpf_ktime_get_ns();
+  bpf_map_update_elem(&stall_ts, &prev->pid, &ns, BPF_ANY);
+  return 0;
+}`,
+    sections: [
+      {
+        id: "problem",
+        heading: "Catching silent noisy-neighbor slowdowns",
+        body: "In multi-tenant HPC and Kubernetes nodes, standard CPU and GPU utilization panels (top, nvidia-smi) report plenty of headroom even while co-located streaming loggers hammer DRAM channels and L3 cache. Those memory stalls happen in 10–250 µs bursts that millisecond sampling misses completely.",
+      },
+      {
+        id: "ebpf",
+        heading: "In-kernel aggregation with Go CLI",
+        body: "memstall-bpf hooks kprobe/handle_mm_fault, kprobe/dma_map_page_attrs, and tp_btf/sched_switch in C using CO-RE BTF, pushing only threshold-breaching microsecond events over a zero-copy BPF ring buffer to a Go daemon. A portable --demo flag simulates noisy-neighbor contention on macOS or non-root shells too.",
+      },
+      {
+        id: "next-ebpf",
+        heading: "What remains: multi-node Kubernetes DaemonSet runs",
+        body: "Both the eBPF C instrumentation and Go live TUI / JSON exporter compile cleanly today. Next up is deploying it as a privileged DaemonSet across a multi-node Linux cluster to expose Prometheus /metrics histograms and correlate DRA pod placements with PCIe/DRAM contention spikes.",
+      },
+    ],
+    completedItems: [
+      "eBPF CO-RE C probes for page-fault, DMA-map & scheduler stalls",
+      "Go ring-buffer collector, severity spectrum TUI & --export-json CLI",
+      "Noisy-neighbor C benchmark suite & macOS-compatible --demo simulation mode",
+    ],
+    todoItems: [
+      "Expose Prometheus /metrics HTTP endpoint in the Go daemon",
+      "Test privileged DaemonSet manifests on multi-node Linux Kubernetes cluster",
+      "Correlate stall events directly to Kubernetes Pod UID / cgroup v2 paths",
+    ],
+    benchmarks: [
+      { stage: "Ringbuf aggregation", latency: "< 1 µs", throughput: "In-kernel map", notes: "CO-RE portable BTF" },
+      { stage: "CPU overhead", latency: "< 1%", throughput: "Multi-tenant", notes: "Under saturation test" },
+    ],
+  },
 ];
 
 export function getProjectBySlug(slug: string): ProjectItem | undefined {
