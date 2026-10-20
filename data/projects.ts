@@ -338,6 +338,66 @@ int BPF_PROG(handle_switch, bool preempt, struct task_struct *prev) {
       { stage: "CPU overhead", latency: "< 1%", throughput: "Multi-tenant", notes: "Under saturation test" },
     ],
   },
+  {
+    slug: "nyaya-legal-ai",
+    title: "NYAYA — Legal AI Voice Counsel",
+    kicker: "TypeScript · Voice Orb · AI",
+    category: "ai-backend",
+    categoryLabel: "AI & Backend",
+    art: "voice-ai",
+    image: "/projects/nyaya-legal-ai.png",
+    year: "2026",
+    dateLabel: "November 29, 2026",
+    readingTime: "5 min read",
+    status: "Completed",
+    featured: false,
+    hasGuide: true,
+    shortDescription: "Voice-first legal counsel, risk detection & document parser.",
+    guideSummary: "Reactive 3D voice orb + chat mode with PDF/DOCX contract clause analysis.",
+    tags: ["TypeScript", "Voice AI", "Next.js"],
+    repoUrl: "https://github.com/divyanshuprakas-h/nyaya-legal-ai",
+    specs: [
+      { label: "UI Mode", value: "Voice Orb + Chat" },
+      { label: "Inputs", value: "PDF · DOCX · TXT" },
+      { label: "Analysis", value: "Clause Risk Scan" },
+      { label: "Stack", value: "TypeScript · Next.js" },
+    ],
+    architectureFlow: ["Voice / Doc", "Extractor", "Risk Scan", "Spoken + Chat"],
+    whatBroke:
+      "Switching from voice mode to text chat initially reset uploaded contract context; lifting parsed document state into a shared session store preserved full continuity.",
+    codeFile: "clause_risk.ts",
+    codeLang: "TypeScript",
+    codeSnippet: `export function flagRiskyClauses(text: string) {
+  return RISK_PATTERNS.filter((rule) => rule.regex.test(text));
+}`,
+    sections: [
+      {
+        id: "voice",
+        heading: "Seamless voice-to-chat workflow",
+        body: "Most legal AI tools trap users inside dense form UIs. NYAYA opens directly into a reactive canvas Voice Orb that mirrors live microphone amplitude across Listening, Analyzing, and Speaking states, while a single click swaps into a full formatted chat workspace with zero state loss.",
+      },
+      {
+        id: "docs",
+        heading: "In-conversation contract analysis",
+        body: "Instead of separating document upload from conversation, PDFs, DOCX files, and plain text contracts parse inline during a voice session. A deterministic clause scanner flags asymmetric termination, indemnification, and jurisdiction clauses alongside plain-English explanations.",
+      },
+      {
+        id: "nyaya-outcome",
+        heading: "Outcome & architecture takeaway",
+        body: "All core flows — voice state machine, seamless chat toggle, client/server contract parsing, and clause risk annotation — are implemented and verified end-to-end in TypeScript and Next.js.",
+      },
+    ],
+    completedItems: [
+      "Interactive Voice Orb UI (Listening / Analyzing / Speaking states)",
+      "Zero-state-loss toggle between Voice Mode and structured markdown Chat Mode",
+      "PDF, DOCX & TXT ingestion pipeline with inline contract risk detection",
+    ],
+    todoItems: [],
+    benchmarks: [
+      { stage: "PDF/DOCX extraction", latency: "~180 ms", throughput: "Client + API", notes: "Preserved across modes" },
+      { stage: "Mode transition", latency: "0 ms state loss", throughput: "Shared context", notes: "Voice ↔ Chat" },
+    ],
+  },
 ];
 
 export function getProjectBySlug(slug: string): ProjectItem | undefined {
