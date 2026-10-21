@@ -519,6 +519,69 @@ int BPF_PROG(handle_switch, bool preempt, struct task_struct *prev) {
       { stage: "Static page load", latency: "< 90 ms", throughput: "SSG Next.js", notes: "Responsive tracks" },
     ],
   },
+  {
+    slug: "buildx-rust-engine",
+    title: "BuildX — Rust App Generator",
+    kicker: "Rust · Axum · Tokio",
+    category: "ai-backend",
+    categoryLabel: "AI & Backend",
+    art: "rust-api",
+    image: "/projects/buildx-rust-engine.jpg",
+    year: "2026",
+    dateLabel: "June 17, 2026",
+    readingTime: "5 min read",
+    status: "In progress",
+    featured: false,
+    hasGuide: true,
+    shortDescription: "Axum + Tokio Rust backend generating & zipping web apps.",
+    guideSummary: "Rust 2024 Axum 0.8 API with Utoipa OpenAPI & automated zip bundling.",
+    tags: ["Rust", "Axum", "Tokio"],
+    repoUrl: "https://github.com/divyanshuprakas-h/BuildX-Backend",
+    specs: [
+      { label: "Framework", value: "Axum 0.8 + Tokio" },
+      { label: "Docs", value: "Utoipa Swagger" },
+      { label: "Output", value: "Zip Bundle Stream" },
+      { label: "Frontend", value: "BuildX-Frontend" },
+    ],
+    architectureFlow: ["Prompt / Spec", "Axum API", "Codegen", "Zip Bundle"],
+    whatBroke:
+      "Blocking file writes during archive assembly stalled Tokio worker threads; moving zip creation onto spawn_blocking restored concurrent request throughput.",
+    codeFile: "Cargo.toml",
+    codeLang: "TOML",
+    codeSnippet: `[dependencies]
+axum = "0.8"
+tokio = { version = "1", features = ["full"] }
+utoipa = { version = "5", features = ["axum_extras"] }`,
+    sections: [
+      {
+        id: "rust",
+        heading: "Why Axum 0.8 & Utoipa",
+        body: "BuildX separates club workflows and automated full-stack scaffolding into a Rust Edition 2024 backend (BuildX-Backend) paired with a Vite/React dashboard (BuildX-Frontend). Using Axum and Utoipa keeps HTTP handlers strongly typed while auto-generating OpenAPI Swagger schemas directly from Rust structs.",
+      },
+      {
+        id: "archiving",
+        heading: "Non-blocking zip assembly on Tokio",
+        body: "Scaffolding dozens of template files and compressing them synchronously inside async handlers starved Tokio executor threads under load tests. Offloading archive creation onto tokio::task::spawn_blocking and streaming bytes back fixed request tail latency.",
+      },
+      {
+        id: "next-buildx",
+        heading: "What remains: sandboxed build runner & hosting",
+        body: "Core backend scaffolding endpoints and the BuildX Overview dashboard work locally. Remaining items before public launch are isolated sandbox containers for user-generated previews and production deployment.",
+      },
+    ],
+    completedItems: [
+      "Rust 2024 Axum 0.8 API with Utoipa Swagger documentation",
+      "Non-blocking zip scaffold bundler via Tokio spawn_blocking",
+      "BuildX React Overview & Matchmaker dashboard UI",
+    ],
+    todoItems: [
+      "Add isolated Docker/container preview sandbox for generated bundles",
+      "Deploy BuildX backend + PostgreSQL store to production host",
+    ],
+    benchmarks: [
+      { stage: "Archive bundle build", latency: "~18 ms", throughput: "Tokio async", notes: "Non-blocking zip stream" },
+    ],
+  },
 ];
 
 export function getProjectBySlug(slug: string): ProjectItem | undefined {
