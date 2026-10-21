@@ -458,6 +458,67 @@ int BPF_PROG(handle_switch, bool preempt, struct task_struct *prev) {
       { stage: "Sub-pixel centroiding", latency: "< 0.25 px RMSE", throughput: "Tested suite", notes: "Synthetic ground-truth" },
     ],
   },
+  {
+    slug: "opensuse-connect-2027",
+    title: "openSUSE Bengaluru Connect",
+    kicker: "TypeScript · Community Site",
+    category: "web-ui",
+    categoryLabel: "Web & UI",
+    art: "rag",
+    image: "/projects/opensuse-connect-2027.jpg",
+    year: "2026",
+    dateLabel: "November 8, 2026",
+    readingTime: "4 min read",
+    status: "Completed",
+    featured: false,
+    hasGuide: true,
+    shortDescription: "Official platform for openSUSE India – Bengaluru Connect 2027.",
+    guideSummary: "Minimalism + neo-brutalist conference & 10-hour hackathon platform.",
+    tags: ["TypeScript", "Next.js", "openSUSE"],
+    repoUrl: "https://github.com/divyanshuprakas-h/opensuse-event-blr",
+    specs: [
+      { label: "Event", value: "2-Day Summit" },
+      { label: "Hackathon", value: "10-Hour Track" },
+      { label: "Venue", value: "NST Bengaluru" },
+      { label: "Stack", value: "TypeScript · Next.js" },
+    ],
+    architectureFlow: ["Landing", "Tracks", "Workshops", "Pre-Register"],
+    whatBroke:
+      "Dense schedule tables broke on narrow mobile screens; restructuring tracks into a 3-phase card flow kept mobile navigation crisp.",
+    codeFile: "tracks.ts",
+    codeLang: "TypeScript",
+    codeSnippet: `export const phases = [
+  "01 // Keynotes & Kernel Talks",
+  "02 // Hands-on OBS Packaging",
+  "03 // 10-Hour Open Source Sprint",
+];`,
+    sections: [
+      {
+        id: "event",
+        heading: "Designing for an upstream community conference",
+        body: "For openSUSE India's Bengaluru Connect summit (300+ hackers, 10-hour sprint, and ₹90,000 prize pool), the site pairs sharp neo-brutalist framing with canonical openSUSE Geeko contrast (#090e0d, #173f35, #73ba25) and terminal-style event telemetry.",
+      },
+      {
+        id: "tracks",
+        heading: "Responsive 3-phase event flow",
+        body: "Instead of wide multi-column timetables that break on mobile phones, Day 1 Keynotes, hands-on OBS packaging workshops, and Day 2 Hackathon tracks collapse cleanly into a sequential 3-phase card flow with clear CTAs.",
+      },
+      {
+        id: "shipping-suse",
+        heading: "Production-ready Next.js bundle",
+        body: "Built statically in Next.js and TypeScript with sub-100ms load times, high-res mockups, and complete pre-registration / track sections ready for community rollout.",
+      },
+    ],
+    completedItems: [
+      "Hero & Pre-Registration UI matching canonical openSUSE palette",
+      "Responsive 3-phase conference & 10-hour hackathon track cards",
+      "Static Next.js TypeScript codebase shipped to GitHub",
+    ],
+    todoItems: [],
+    benchmarks: [
+      { stage: "Static page load", latency: "< 90 ms", throughput: "SSG Next.js", notes: "Responsive tracks" },
+    ],
+  },
 ];
 
 export function getProjectBySlug(slug: string): ProjectItem | undefined {
