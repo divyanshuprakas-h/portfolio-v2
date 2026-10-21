@@ -398,6 +398,66 @@ int BPF_PROG(handle_switch, bool preempt, struct task_struct *prev) {
       { stage: "Mode transition", latency: "0 ms state loss", throughput: "Shared context", notes: "Voice ↔ Chat" },
     ],
   },
+  {
+    slug: "microtrace",
+    title: "MicroTrace — Molecule Tracker",
+    kicker: "Python · Biophysics · CV",
+    category: "ai-backend",
+    categoryLabel: "AI & Backend",
+    art: "microtrace",
+    image: "/projects/microtrace.png",
+    year: "2026",
+    dateLabel: "November 16, 2026",
+    readingTime: "5 min read",
+    status: "Completed",
+    featured: false,
+    hasGuide: true,
+    shortDescription: "Sub-pixel fluorescence tracking & anomalous diffusion model.",
+    guideSummary: "Biophysical simulation, Crocker-Grier linking & diffusion classification.",
+    tags: ["Python", "SciPy", "Physics"],
+    repoUrl: "https://github.com/divyanshuprakas-h/microtrace",
+    specs: [
+      { label: "Linking", value: "Crocker-Grier" },
+      { label: "Dynamics", value: "Brownian / Confined" },
+      { label: "Precision", value: "Sub-pixel PSF" },
+      { label: "Language", value: "Python 3.11+" },
+    ],
+    architectureFlow: ["PSF Sim", "Sub-pixel Detect", "Track Link", "MSD Classify"],
+    whatBroke:
+      "Dense molecular crossing caused greedy frame linking to swap IDs; constraining displacement search radius by local MSD priors reduced track switches.",
+    codeFile: "msd_fit.py",
+    codeLang: "Python",
+    codeSnippet: `def classify_diffusion(alpha: float) -> str:
+  if alpha < 0.75: return "confined"
+  if alpha > 1.25: return "directed"
+  return "brownian"`,
+    sections: [
+      {
+        id: "physics",
+        heading: "Coupling ground-truth simulation with tracking",
+        body: "Live-cell microscopy papers often tune computer-vision trackers without knowing true molecule trajectories. MicroTrace closes that gap by synthesizing noisy point-spread-function stacks with known physical diffusion regimes—unconstrained Brownian motion, cytoskeletal corral confinement, and active motor transport.",
+      },
+      {
+        id: "linking",
+        heading: "Sub-pixel localization & Crocker-Grier linking",
+        body: "Candidate fluorophores are localized to sub-pixel precision (< 0.25 px RMSE), linked across frames via Crocker-Grier optimal assignment, and fitted against log-log Mean Squared Displacement curves (MSD ~ tau^alpha) to separate diffusive, sub-diffusive, and directed populations.",
+      },
+      {
+        id: "verification-micro",
+        heading: "Automated benchmark suite",
+        body: "Every experiment script produces reproducible plots (including experiment_01.png Brownian ensembles) alongside automated unit tests asserting centroid error bounds and trajectory recovery under Poisson camera noise.",
+      },
+    ],
+    completedItems: [
+      "Synthetic PSF microscopy stack generator for Brownian, confined & directed motion",
+      "Sub-pixel detector (< 0.25 px RMSE) & Crocker-Grier trajectory linker",
+      "MSD anomalous exponent classifier & passing test/experiment suite",
+    ],
+    todoItems: [],
+    benchmarks: [
+      { stage: "Sub-pixel centroiding", latency: "< 0.25 px RMSE", throughput: "Tested suite", notes: "Synthetic ground-truth" },
+    ],
+  },
 ];
 
 export function getProjectBySlug(slug: string): ProjectItem | undefined {
