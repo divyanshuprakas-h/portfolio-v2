@@ -582,6 +582,66 @@ utoipa = { version = "5", features = ["axum_extras"] }`,
       { stage: "Archive bundle build", latency: "~18 ms", throughput: "Tokio async", notes: "Non-blocking zip stream" },
     ],
   },
+  {
+    slug: "robotic-arm-wifi",
+    title: "RoboControl — Wi-Fi Robotic Arm",
+    kicker: "FastAPI · ESP32 · Wi-Fi",
+    category: "robotics-cv",
+    categoryLabel: "Robotics & CV",
+    art: "tracking",
+    image: "/projects/robotic-arm-wifi.png",
+    year: "2026",
+    dateLabel: "May 22, 2026",
+    readingTime: "4 min read",
+    status: "Completed",
+    featured: false,
+    hasGuide: true,
+    shortDescription: "Real-time web slider UI → FastAPI → ESP32 servo control.",
+    guideSummary: "Full-stack modular Wi-Fi control architecture for multi-axis servo arms.",
+    tags: ["Python", "FastAPI", "ESP32"],
+    repoUrl: "https://github.com/divyanshuprakas-h/Robotic-Arm",
+    specs: [
+      { label: "Controller", value: "ESP32 Wi-Fi" },
+      { label: "API", value: "FastAPI" },
+      { label: "Actuators", value: "Multi-DOF Servos" },
+      { label: "UI", value: "Live Joint Sliders" },
+    ],
+    architectureFlow: ["Web Sliders", "FastAPI", "Wi-Fi", "ESP32 Servos"],
+    whatBroke:
+      "Rapid slider drags flooded the ESP32 socket with stale joint angles; throttling updates and sending only latest target frames kept arm motion smooth.",
+    codeFile: "joint_api.py",
+    codeLang: "Python",
+    codeSnippet: `@app.post("/move")
+async def move_joint(joint: int, angle: int):
+  await esp32_bridge.send({"j": joint, "a": max(0, min(180, angle))})
+  return {"ok": True}`,
+    sections: [
+      {
+        id: "stack",
+        heading: "End-to-end wireless actuation",
+        body: "To avoid hard-coding inverse kinematics into microcontroller firmware, RoboControl splits responsibility cleanly across three layers: a browser slider interface, a FastAPI coordination bridge with clamped safety limits, and an ESP32 Wi-Fi receiver driving the multi-servo PWM outputs.",
+      },
+      {
+        id: "wiring",
+        heading: "Power & ground isolation for 6 servos",
+        body: "Multi-servo stall current brown-outs reset the ESP32 whenever powered off USB 5V. Separating servo power onto an external buck rail with a shared common ground (mapped cleanly in the Cirkit circuit schematic) eliminated spurious MCU reboots.",
+      },
+      {
+        id: "smoothing",
+        heading: "Throttling slider bursts over LAN",
+        body: "Dragging browser range sliders fires dozens of events per second, queuing laggy stale frames on the ESP32 TCP buffer. Coalescing outgoing commands to the latest joint angle delivered crisp ~14 ms local responsiveness.",
+      },
+    ],
+    completedItems: [
+      "Cirkit hardware schematic isolating external servo rail from ESP32 logic",
+      "FastAPI REST bridge with [0..180] joint angle clamping",
+      "Browser joint-slider UI & debounced ESP32 Wi-Fi firmware",
+    ],
+    todoItems: [],
+    benchmarks: [
+      { stage: "LAN command roundtrip", latency: "~14 ms", throughput: "Wi-Fi TCP", notes: "Throttled joint frames" },
+    ],
+  },
 ];
 
 export function getProjectBySlug(slug: string): ProjectItem | undefined {
