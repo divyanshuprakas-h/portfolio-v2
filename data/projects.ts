@@ -642,6 +642,68 @@ async def move_joint(joint: int, angle: int):
       { stage: "LAN command roundtrip", latency: "~14 ms", throughput: "Wi-Fi TCP", notes: "Throttled joint frames" },
     ],
   },
+  {
+    slug: "autonomous-drone-system",
+    title: "Autonomous Drone (ISRO IROC)",
+    kicker: "Cube Orange · ArduPilot · LiDAR",
+    category: "robotics-cv",
+    categoryLabel: "Robotics & CV",
+    art: "drone",
+    image: "/projects/autonomous-drone-system.png",
+    year: "2026",
+    dateLabel: "May 19, 2026",
+    readingTime: "6 min read",
+    status: "In progress",
+    featured: false,
+    hasGuide: true,
+    shortDescription: "Cube Orange, ArduPilot, pymavlink, LiDAR & Kalman hover.",
+    guideSummary: "MAVLink mission automation, laser altitude Kalman filter & RTL failsafe.",
+    tags: ["Python", "ArduPilot", "MAVLink"],
+    repoUrl: "https://github.com/divyanshuprakas-h",
+    specs: [
+      { label: "Autopilot", value: "Cube Orange" },
+      { label: "Protocol", value: "MAVLink (pymavlink)" },
+      { label: "Sensors", value: "LiDAR + Optical Flow" },
+      { label: "Failsafe", value: "Heartbeat RTL" },
+    ],
+    architectureFlow: ["LiDAR + Flow", "Kalman Filter", "pymavlink", "Cube Orange"],
+    whatBroke:
+      "Noisy laser range-finder spikes triggered abrupt throttle surges; adding height_kf.py Kalman filtering smoothed hover hold.",
+    codeFile: "height_kf.py",
+    codeLang: "Python",
+    codeSnippet: `def update_altitude(pred_z, meas_z, gain=0.28):
+  # Fuse baro/IMU prediction with LiDAR measurement
+  return pred_z + gain * (meas_z - pred_z)`,
+    sections: [
+      {
+        id: "mavlink",
+        heading: "Companion computer mission routines",
+        body: "For both the ISRO IROC autonomous hover track and the ADD-Drone grid-inspection stack, control logic splits between a real-time flight controller (500 Hz IMU stabilization and fail-closed ESC mixer) and a companion computer running MAVLink / CBFP telemetry loops, LiDAR Kalman altitude smoothing, and automated heartbeat RTL.",
+      },
+      {
+        id: "bench",
+        heading: "Prop-off ESC bench safety & FastAPI GCS",
+        body: "Before touching propellers, I wrote a dedicated ADD-Drone ESC Bench Test Mode serial harness on ESP32 (1000–1100 µs capped PWM with a 2-second watchdog disarm) plus a FastAPI Ground Control Station logging RGB/Thermal feeds, catenary sag estimates, and PDF inspection reports.",
+      },
+      {
+        id: "next-drone",
+        heading: "What remains: outdoor field flight & live IR",
+        body: "Unit tests (test_protocol.py, test_sag.py, test_severity.py), the prop-off bench harness, and the Ground Control Station demo loop all pass locally. Remaining work is strapping the live MLX90640 thermal camera + downward optical flow onto the quad for outdoor feeder test flights.",
+      },
+    ],
+    completedItems: [
+      "ESC Bench Test Mode firmware with 2-second failsafe disarm",
+      "Onboard Raspberry Pi 5 pipeline (demo RGB/Thermal, sag estimator, severity engine)",
+      "FastAPI Ground Control Station backend, SQLite logging & unit test suite",
+    ],
+    todoItems: [
+      "Mount & calibrate physical MLX90640 thermal sensor + optical flow on airframe",
+      "Run tethered hover & outdoor feeder inspection flight test",
+    ],
+    benchmarks: [
+      { stage: "MAVLink telemetry loop", latency: "20 ms", throughput: "50 Hz", notes: "pymavlink serial link" },
+    ],
+  },
 ];
 
 export function getProjectBySlug(slug: string): ProjectItem | undefined {
