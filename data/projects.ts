@@ -826,6 +826,68 @@ async def predict(payload: ClaimRequest):
       { stage: "/predict endpoint", latency: "~210 ms", throughput: "Cached FastAPI", notes: "Top-3 supporting links" },
     ],
   },
+  {
+    slug: "self-balancing-robot",
+    title: "Self-Balancing PID Robot",
+    kicker: "Arduino · MPU6050 · PID",
+    category: "robotics-cv",
+    categoryLabel: "Robotics & CV",
+    art: "pid",
+    image: "/projects/self-balancing-robot.png",
+    year: "2026",
+    dateLabel: "March 30, 2026",
+    readingTime: "4 min read",
+    status: "Completed",
+    featured: false,
+    hasGuide: true,
+    shortDescription: "Arduino Nano + MPU6050 two-wheel inverted pendulum.",
+    guideSummary: "Complementary filter & deadzone-compensated PID motor loop.",
+    tags: ["C++", "Arduino", "PID"],
+    repoUrl: "https://github.com/divyanshuprakas-h/Self-Balancing-bot",
+    specs: [
+      { label: "MCU", value: "Arduino Nano" },
+      { label: "IMU", value: "MPU6050 6-DOF" },
+      { label: "Driver", value: "L298N H-Bridge" },
+      { label: "Loop", value: "200 Hz PID" },
+    ],
+    architectureFlow: ["MPU6050", "Comp Filter", "PID Loop", "L298N Motors"],
+    whatBroke:
+      "DC gearmotors stalled below PWM 45 causing upright wobble; adding a calibrated deadzone offset eliminated limit-cycle oscillation.",
+    codeFile: "balance_pid.cpp",
+    codeLang: "C++",
+    codeSnippet: `float computeMotorPwm(float angleErr, float dt) {
+  integral += angleErr * dt;
+  float deriv = (angleErr - prevErr) / dt;
+  prevErr = angleErr;
+  return kp * angleErr + ki * integral + kd * deriv;
+}`,
+    sections: [
+      {
+        id: "filter",
+        heading: "Sensor fusion & 200 Hz timing",
+        body: "An accelerometer alone reacts cleanly at rest but picks up motor vibration, whereas integrating raw gyroscope rates drifts within seconds. Fusing 98% integrated MPU6050 gyro angle with 2% accelerometer tilt over 400 kHz I2C keeps pitch estimation responsive at a fixed 5 ms control tick.",
+      },
+      {
+        id: "deadzone",
+        heading: "Fixing gearmotor deadzone wobble",
+        body: "Small yellow DC gearmotors driven through an L298N H-bridge barely turn below PWM ~45, forcing a pure PID controller to hunt back and forth around vertical (limit-cycle oscillation). Mapping non-zero PID sign commands past the static friction threshold locked upright balance.",
+      },
+      {
+        id: "cad-bot",
+        heading: "Two-tier Fusion 360 chassis",
+        body: "Modeled the full stacked frame in Fusion 360 to balance battery mass high enough for a slower natural pendulum period—giving the 200 Hz Nano loop plenty of recovery margin.",
+      },
+    ],
+    completedItems: [
+      "Two-tier stacked Fusion 360 3D CAD assembly & BOM",
+      "400 kHz I2C MPU6050 complementary filter & 200 Hz PID loop",
+      "L298N static-friction deadzone compensation eliminating upright wobble",
+    ],
+    todoItems: [],
+    benchmarks: [
+      { stage: "Control loop", latency: "5 ms", throughput: "200 Hz", notes: "400 kHz I2C MPU6050" },
+    ],
+  },
 ];
 
 export function getProjectBySlug(slug: string): ProjectItem | undefined {
