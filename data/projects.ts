@@ -765,6 +765,67 @@ async def move_joint(joint: int, angle: int):
       { stage: "BOM cost", latency: "~₹2,445", throughput: "Continuous", notes: "Production Gerbers ready" },
     ],
   },
+  {
+    slug: "civic-check-ai",
+    title: "Civic-Check — Fact-Check AI",
+    kicker: "RoBERTa · ResNet34 · FastAPI",
+    category: "ai-backend",
+    categoryLabel: "AI & Backend",
+    art: "rag",
+    image: "/projects/civic-check-ai.png",
+    year: "2026",
+    dateLabel: "April 9, 2026",
+    readingTime: "5 min read",
+    status: "Completed",
+    featured: false,
+    hasGuide: true,
+    shortDescription: "Multimodal misinformation scorer with live evidence retrieval.",
+    guideSummary: "RoBERTa + ResNet34 inference API with SERPAPI/TF-IDF evidence.",
+    tags: ["PyTorch", "RoBERTa", "FastAPI"],
+    repoUrl: "https://github.com/divyanshuprakas-h/Civic-Check",
+    specs: [
+      { label: "Text", value: "RoBERTa (LLRD+EMA)" },
+      { label: "Vision", value: "ResNet34" },
+      { label: "Evidence", value: "SERPAPI + TF-IDF" },
+      { label: "API", value: "FastAPI /predict" },
+    ],
+    architectureFlow: ["Claim / Image", "RoBERTa + ResNet", "Evidence", "Score 0–100"],
+    whatBroke:
+      "External search rate limits stalled /predict; adding a local TF-IDF semantic evidence fallback guaranteed instant responses.",
+    codeFile: "predict_route.py",
+    codeLang: "Python",
+    codeSnippet: `@app.post("/predict")
+async def predict(payload: ClaimRequest):
+  score = text_model.infer(payload.text)
+  evidence = evidence_engine.top_k(payload.text, k=3)
+  return {"confidence": score, "evidence": evidence}`,
+    sections: [
+      {
+        id: "models",
+        heading: "Multimodal models & reliability scoring",
+        body: "Built for Mumbai Hack, Civic-Check scores viral news claims and manipulated images before they spread. On the NLP side, a fine-tuned RoBERTa model trained with layerwise learning rate decay (LLRD), EMA weights, and focal loss evaluates headline framing alongside a ResNet34 visual forensics branch.",
+      },
+      {
+        id: "evidence",
+        heading: "Surviving API rate limits with TF-IDF fallback",
+        body: "Live web fact-check retrieval via SERPAPI worked well until burst queries hit quota limits mid-demo. Layering a cached local TF-IDF semantic corpus fallback directly inside /predict guaranteed every claim still returned its top-3 supporting headlines under ~210 ms.",
+      },
+      {
+        id: "frontend-civic",
+        heading: "Clean verification interface",
+        body: "The React + Tailwind frontend (CivicCheck: Verify News Claims) pairs a fast claim input box with live international headline feeds so reviewers can test suspicious posts in one paste.",
+      },
+    ],
+    completedItems: [
+      "RoBERTa (LLRD + EMA) & ResNet34 FastAPI /predict inference backend",
+      "SERPAPI live lookup with local TF-IDF semantic evidence fallback",
+      "React + Tailwind claim-verification web interface & headline ticker",
+    ],
+    todoItems: [],
+    benchmarks: [
+      { stage: "/predict endpoint", latency: "~210 ms", throughput: "Cached FastAPI", notes: "Top-3 supporting links" },
+    ],
+  },
 ];
 
 export function getProjectBySlug(slug: string): ProjectItem | undefined {
