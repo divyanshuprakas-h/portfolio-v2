@@ -704,6 +704,67 @@ async def move_joint(joint: int, angle: int):
       { stage: "MAVLink telemetry loop", latency: "20 ms", throughput: "50 Hz", notes: "pymavlink serial link" },
     ],
   },
+  {
+    slug: "aqi-detector-node",
+    title: "AQI Monitor — ESP32 & KiCad",
+    kicker: "ESP32 · MQ135 · KiCad",
+    category: "pcb-hardware",
+    categoryLabel: "PCBs & Hardware",
+    art: "aqi",
+    image: "/projects/aqi-detector-node.png",
+    year: "2026",
+    dateLabel: "April 15, 2026",
+    readingTime: "4 min read",
+    status: "Completed",
+    featured: false,
+    hasGuide: true,
+    shortDescription: "ESP32 air-quality node with PMS5003, BME280 & OLED.",
+    guideSummary: "Multi-sensor environmental monitor with KiCad layout & Gerber files.",
+    tags: ["ESP32", "KiCad", "Sensors"],
+    repoUrl: "https://github.com/divyanshuprakas-h",
+    specs: [
+      { label: "MCU", value: "ESP32" },
+      { label: "Sensors", value: "MQ135 · BME280 · PMS" },
+      { label: "Display", value: "0.96\" I2C OLED" },
+      { label: "Output", value: "Gerbers + Enclosure" },
+    ],
+    architectureFlow: ["MQ135 + PMS", "ESP32", "AQI Calc", "OLED + Buzzer"],
+    whatBroke:
+      "MQ135 analog readings drifted heavily during first boot; adding a warm-up baseline calibration and moving averages stabilized AQI alerts.",
+    codeFile: "aqi_loop.ino",
+    codeLang: "C++",
+    codeSnippet: `float readGasBaseline(int pin) {
+  long sum = 0;
+  for (int i = 0; i < 16; i++) sum += analogRead(pin);
+  return sum / 16.0f;
+}`,
+    sections: [
+      {
+        id: "sensors",
+        heading: "Sensor fusion & KiCad production",
+        body: "Built an affordable environmental sensing node around an ESP32-WROOM-32 integrating an MQ135 gas sensor, PMS5003 laser particulate counter (PM2.5/PM10), BME280 ambient temperature/humidity/pressure module, a 0.96\" I2C OLED screen, and a piezoelectric warning buzzer.",
+      },
+      {
+        id: "pcb-aqi",
+        heading: "2-layer routing & calibration",
+        body: "Routed cleanly on a 2-layer KiCad board (wire.png & schematic.png) keeping the high-current PMS5003 fan feed separated from analog ADC sensing traces. Firmware compensates MQ135 readings with an initial heater warm-up average before sounding threshold alerts.",
+      },
+      {
+        id: "bom-aqi",
+        heading: "Full BOM & fabrication package",
+        body: "Total component BOM sits around ₹2,445 per unit with exported Gerbers, drill maps, and enclosure dimensions documented in the project folder.",
+      },
+    ],
+    completedItems: [
+      "Full KiCad schematic, routed 2-layer PCB & fabrication Gerbers",
+      "ESP32 firmware fusing MQ135 warm-up calibration, BME280 & PMS5003",
+      "Local OLED readout, piezo threshold buzzer & itemized BOM",
+    ],
+    todoItems: [],
+    benchmarks: [
+      { stage: "BOM cost", latency: "~₹2,445", throughput: "Continuous", notes: "Production Gerbers ready" },
+    ],
+  },
 ];
 
 export function getProjectBySlug(slug: string): ProjectItem | undefined {
