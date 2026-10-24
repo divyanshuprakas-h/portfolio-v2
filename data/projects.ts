@@ -3,7 +3,9 @@ export type ProjectCategory =
   | "systems-kernel"
   | "robotics-cv"
   | "ai-backend"
-  | "web-ui";
+  | "web-ui"
+  | "research"
+  | "fun-project";
 
 export type ProjectArtKind =
   | "pcb-esc"
@@ -68,6 +70,7 @@ export interface ProjectItem {
 
 export const projectCategories: { id: "all" | ProjectCategory; label: string }[] = [
   { id: "all", label: "All" },
+  { id: "research", label: "Research" },
   { id: "pcb-hardware", label: "PCBs & Hardware" },
   { id: "systems-kernel", label: "Systems & eBPF" },
   { id: "robotics-cv", label: "Robotics & CV" },
@@ -210,8 +213,8 @@ spi_tx_dma(frame_buf, 256);`,
     slug: "zenith-os",
     title: "ZenithOS — x86_64 Robotics OS",
     kicker: "C · Limine · Ring 3",
-    category: "systems-kernel",
-    categoryLabel: "Systems & eBPF",
+    category: "research",
+    categoryLabel: "Research",
     art: "kernel",
     image: "/projects/zenith-os.png",
     year: "2026",
@@ -402,8 +405,8 @@ int BPF_PROG(handle_switch, bool preempt, struct task_struct *prev) {
     slug: "microtrace",
     title: "MicroTrace — Molecule Tracker",
     kicker: "Python · Biophysics · CV",
-    category: "ai-backend",
-    categoryLabel: "AI & Backend",
+    category: "research",
+    categoryLabel: "Research",
     art: "microtrace",
     image: "/projects/microtrace.png",
     year: "2026",
@@ -646,8 +649,8 @@ async def move_joint(joint: int, angle: int):
     slug: "autonomous-drone-system",
     title: "Autonomous Drone (ISRO IROC)",
     kicker: "Cube Orange · ArduPilot · LiDAR",
-    category: "robotics-cv",
-    categoryLabel: "Robotics & CV",
+    category: "research",
+    categoryLabel: "Research",
     art: "drone",
     image: "/projects/autonomous-drone-system.png",
     year: "2026",
