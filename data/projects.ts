@@ -888,6 +888,65 @@ async def predict(payload: ClaimRequest):
       { stage: "Control loop", latency: "5 ms", throughput: "200 Hz", notes: "400 kHz I2C MPU6050" },
     ],
   },
+  {
+    slug: "100-js-projects",
+    title: "100 JavaScript Projects",
+    kicker: "Vanilla JS · DOM · Canvas",
+    category: "web-ui",
+    categoryLabel: "Web & UI",
+    art: "js100",
+    image: "/projects/100-js-projects.png",
+    year: "2026",
+    dateLabel: "February 27, 2026",
+    readingTime: "3 min read",
+    status: "Live",
+    featured: false,
+    hasGuide: true,
+    shortDescription: "100 standalone browser utilities, canvas & DOM apps.",
+    guideSummary: "100 self-contained vanilla JS builds from js-1 through Project-Rock.",
+    tags: ["JavaScript", "HTML", "CSS"],
+    repoUrl: "https://github.com/divyanshuprakas-h/js-2",
+    liveUrl: "https://100js-project.vercel.app/",
+    specs: [
+      { label: "Volume", value: "100 Mini-Apps" },
+      { label: "Stack", value: "Vanilla JS + DOM" },
+      { label: "Focus", value: "APIs & Canvas" },
+      { label: "Hosting", value: "Vercel" },
+    ],
+    architectureFlow: ["Index", "Module", "DOM / Canvas", "Live Demo"],
+    whatBroke:
+      "Maintaining 100 folders cleanly meant standardizing shared reset styles and zero-dependency ES module patterns early.",
+    codeFile: "gallery_filter.js",
+    codeLang: "JavaScript",
+    codeSnippet: `const visible = projects.filter((item) =>
+  item.title.toLowerCase().includes(query.trim().toLowerCase())
+);`,
+    sections: [
+      {
+        id: "volume",
+        heading: "Mastering browser fundamentals",
+        body: "Before leaning on React or Next.js abstractions, I built 100 focused vanilla JavaScript builds spanning event delegation, requestAnimationFrame physics loops, Web Audio synthesis, Canvas drawing apps, and zero-dependency state updates.",
+      },
+      {
+        id: "gallery",
+        heading: "Searchable Next.js showcase hub",
+        body: "To keep all community and student builds easy to explore, I wrapped the catalogue inside a fast Vercel-deployed showcase (100js-project.vercel.app) with instant search, sort filtering, and live project cards.",
+      },
+      {
+        id: "live-status",
+        heading: "Shipped & live",
+        body: "All core vanilla JS tracks (js-1, js-2, Project-Rock) and the deployed gallery index are complete and live online.",
+      },
+    ],
+    completedItems: [
+      "100 standalone DOM, Canvas & Web API micro-apps across GitHub repos",
+      "Searchable community project gallery deployed live on Vercel",
+    ],
+    todoItems: [],
+    benchmarks: [
+      { stage: "Gallery load", latency: "< 80 ms", throughput: "Static CDN", notes: "Zero framework bloat" },
+    ],
+  },
 ];
 
 export function getProjectBySlug(slug: string): ProjectItem | undefined {
