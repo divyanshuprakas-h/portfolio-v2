@@ -76,6 +76,7 @@ export const projectCategories: { id: "all" | ProjectCategory; label: string }[]
   { id: "robotics-cv", label: "Robotics & CV" },
   { id: "ai-backend", label: "AI & Backend" },
   { id: "web-ui", label: "Web & UI" },
+  { id: "fun-project", label: "Fun Projects" },
 ];
 
 export const projects: ProjectItem[] = [
@@ -948,6 +949,74 @@ async def predict(payload: ClaimRequest):
     todoItems: [],
     benchmarks: [
       { stage: "Gallery load", latency: "< 80 ms", throughput: "Static CDN", notes: "Zero framework bloat" },
+    ],
+  },
+  {
+    slug: "assignment-solver",
+    title: "Assignment Solver — FastAPI Automation",
+    kicker: "FastAPI · Gemini/Groq · curl_cffi",
+    category: "fun-project",
+    categoryLabel: "Fun Projects",
+    art: "rust-api",
+    image: "/projects/assignment-solver.png",
+    year: "2026",
+    dateLabel: "December 2, 2026",
+    readingTime: "5 min read",
+    status: "Completed",
+    featured: false,
+    hasGuide: true,
+    isPrivateRepo: true,
+    shortDescription: "Async FastAPI solver with TLS emulation, AI failover & Termux runtime.",
+    guideSummary: "What was built inside the solver service and why the repository stays private.",
+    tags: ["FastAPI", "Python", "Gemini", "Groq", "curl_cffi", "Termux"],
+    repoUrl: "https://github.com/divyanshuprakas-h/assignment-solver",
+    specs: [
+      { label: "Backend", value: "FastAPI · Python 3" },
+      { label: "HTTP Client", value: "curl_cffi + httpx" },
+      { label: "LLM Failover", value: "Gemini Keys + Groq" },
+      { label: "Mobile Host", value: "Termux (S25 Ultra)" },
+    ],
+    architectureFlow: [
+      "Assignment URL / API",
+      "curl_cffi Session",
+      "Gemini -> Groq Failover",
+      "Comment Stripper",
+      "AutoSave Draft",
+    ],
+    whatBroke:
+      "LLMs occasionally returned markdown-fenced JSON or raw payload text instead of plain code, and standard HTTP clients tripped portal TLS checks. Adding an AST/JSON extractor with Groq self-healing plus Chrome124 curl_cffi impersonation fixed both.",
+    codeFile: "solver_pipeline.py",
+    codeLang: "python",
+    codeSnippet: `async def insert_solution_to_playground(course, assign, q):
+    return await solve_and_autosave(course, assign, q)`,
+    sections: [
+      {
+        id: "what-we-built",
+        heading: "What we built in Assignment Solver",
+        body: "Built as an asynchronous FastAPI service in Python (main_.py) to automate coding portal API workflows end-to-end across desktop and Termux on Android. It wraps Chrome124 TLS fingerprinting with curl_cffi and automatic httpx failover, orchestrates multi-key Gemini model waterfalls with per-key cooldown tracking, falls back to Groq when responses degrade, parses starter files from both standalone coding playgrounds and multi-file GitLab project repositories (Python, JavaScript, Node/Express, React, SQL, and MongoDB), strips comments cleanly by language, and polls timed exam windows cleanly in background tasks.",
+      },
+      {
+        id: "safety-and-self-healing",
+        heading: "Self-healing extraction & draft-only staging",
+        body: "Model outputs frequently leak markdown fences or nested JSON payloads, so every response passes through sanitize_extracted_code and strip_code_comments before anything leaves the worker. If the sanitizer catches malformed JSON, the pipeline immediately invokes Groq to regenerate a clean solution and refreshes stale playground hashes automatically. Generated answers only patch autoSave drafts with isAttempt and run_hidden_test set to false so final execution remains manual.",
+      },
+      {
+        id: "private-source",
+        heading: "Why the source repository is private",
+        body: "The full implementation is pushed to a private GitHub repository under divyanshuprakas-h/assignment-solver, so public source access is not provided here. Keeping it private protects academic integrity and prevents straightforward abuse against live course portals, while leaving the architectural lessons open to discuss: TLS session hardening, LLM circuit breakers, async task state machines, and portable Termux deployment.",
+      },
+    ],
+    completedItems: [
+      "FastAPI backend with classic assignment, URL auto-router & timed mash-up pollers",
+      "Multi-key Gemini circuit-breaker pipeline with Groq failover and JSON/AST healing",
+      "Full coding + GitLab project playground support across Python, JS, React, SQL & MongoDB",
+      "Android Termux setup scripts (setup_phone.sh, run.sh) and private GitHub repo archive",
+    ],
+    todoItems: [],
+    benchmarks: [
+      { stage: "TLS session handshake", latency: "~110 ms", throughput: "curl_cffi chrome124", notes: "Auto httpx failover" },
+      { stage: "Classic / Mashup poll", latency: "5 s interval", throughput: "Async watcher", notes: "Skips MCQ sections cleanly" },
+      { stage: "Draft stage safety", latency: "isAttempt: False", throughput: "AutoSave only", notes: "No blind auto-submit" },
     ],
   },
 ];
