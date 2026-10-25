@@ -988,7 +988,26 @@ async def predict(payload: ClaimRequest):
     codeFile: "solver_pipeline.py",
     codeLang: "python",
     codeSnippet: `async def insert_solution_to_playground(course, assign, q):
-    return await solve_and_autosave(course, assign, q)`,
+    ai_res = await solve_question_with_ai(
+        course, assign, q["hash"]
+    )
+    code = strip_code_comments(ai_res["solution_code"])
+    clean = sanitize_extracted_code(code)
+
+    if clean.startswith("{") and '"solution_code"' in clean:
+        clean = sanitize_extracted_code(
+            generate_solution_with_groq(q)
+        )
+
+    payload = {
+        "source_code": clean,
+        "autoSave": True,
+        "isAttempt": False,
+    }
+    pg = ai_res["playground_hash"]
+    return await SubmitClient().patch(
+        f"/playground/coding/h/{pg}/", payload
+    )`,
     sections: [
       {
         id: "what-we-built",
