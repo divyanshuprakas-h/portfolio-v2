@@ -1,10 +1,10 @@
-import Hero from "@/components/Home/Hero";
-import AppShell from "@/components/Shell/AppShell";
+import PortfolioShell from "@/components/Shell/PortfolioShell";
+import HomeView from "@/components/Home/HomeView";
 
-export default function Home() {
+export default function HomePage() {
   return (
-    <AppShell>
-      <Hero />
-    </AppShell>
+    <PortfolioShell>
+      <HomeView />
+    </PortfolioShell>
   );
 }
