@@ -29,6 +29,39 @@ export default function ProjectFilters({
           aria-label="Projects layout toggle"
           className="inline-flex rounded-[10px] border border-[#DCDCDC] bg-white p-[3px] text-[13.5px]"
         >
+          <button
+            type="button"
+            onClick={() => onChangeViewMode("cards")}
+            className={`cursor-pointer rounded-[7px] px-3.5 py-1.5 transition-colors ${
+              viewMode === "cards"
+                ? "bg-[#0D0D0D] font-medium text-white"
+                : "text-[#666666] hover:text-[#0D0D0D]"
+            }`}
+          >
+            Cards
+          </button>
+          <button
+            type="button"
+            onClick={() => onChangeViewMode("index")}
+            className={`cursor-pointer rounded-[7px] px-3.5 py-1.5 transition-colors ${
+              viewMode === "index"
+                ? "bg-[#0D0D0D] font-medium text-white"
+                : "text-[#666666] hover:text-[#0D0D0D]"
+            }`}
+          >
+            Index table
+          </button>
+          <button
+            type="button"
+            onClick={() => onChangeViewMode("status")}
+            className={`cursor-pointer rounded-[7px] px-3.5 py-1.5 transition-colors ${
+              viewMode === "status"
+                ? "bg-[#0D0D0D] font-medium text-white"
+                : "text-[#666666] hover:text-[#0D0D0D]"
+            }`}
+          >
+            Status list
+          </button>
         </div>
       </div>
 
