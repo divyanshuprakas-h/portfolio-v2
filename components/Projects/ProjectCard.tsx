@@ -66,7 +66,15 @@ export default function ProjectCard({ project }: { project: ProjectItem }) {
               Live
             </a>
           )}
-          <a
+          {project.isPrivateRepo ? (
+            <span
+              title="Source repository is private for academic integrity"
+              className="text-[#888888]"
+            >
+              Private Repo
+            </span>
+          ) : (
+            <a
               href={project.repoUrl}
               target="_blank"
               rel="noreferrer"
@@ -74,6 +82,7 @@ export default function ProjectCard({ project }: { project: ProjectItem }) {
             >
               GitHub
             </a>
+          )}
         </div>
       </div>
     </article>
