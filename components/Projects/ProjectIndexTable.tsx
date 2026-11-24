@@ -67,7 +67,15 @@ export default function ProjectIndexTable({
               >
                 Guide ↗
               </Link>
-              <a
+              {project.isPrivateRepo ? (
+                <span
+                  title="Source repository is private for academic integrity"
+                  className="text-[#888888]"
+                >
+                  Private
+                </span>
+              ) : (
+                <a
                   href={project.repoUrl}
                   target="_blank"
                   rel="noreferrer"
@@ -75,6 +83,7 @@ export default function ProjectIndexTable({
                 >
                   Code
                 </a>
+              )}
             </div>
           </div>
         ))}
