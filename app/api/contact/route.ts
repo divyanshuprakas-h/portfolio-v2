@@ -17,7 +17,7 @@ export async function POST(request: Request) {
   const email = typeof body.email === "string" ? body.email.trim() : "";
   const message = typeof body.message === "string" ? body.message.trim() : "";
 
-  if (!email || !message) {
+  if (!name || !email || !message) {
     return Response.json(
       { error: "Please fill out your name, email, and message." },
       { status: 400 }
