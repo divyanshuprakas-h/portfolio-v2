@@ -32,7 +32,15 @@ export default function BuildGuideView({ project }: { project: ProjectItem }) {
                   Live ↗
                 </a>
               )}
-              <a
+              {project.isPrivateRepo ? (
+                <span
+                  title="Source repository is private for academic integrity"
+                  className="rounded-lg border border-[#DCDCDC] bg-[#F7F7F7] px-3.5 py-1.5 text-[13px] font-medium text-[#555555]"
+                >
+                  Private Repo
+                </span>
+              ) : (
+                <a
                   href={project.repoUrl}
                   target="_blank"
                   rel="noreferrer"
@@ -40,6 +48,7 @@ export default function BuildGuideView({ project }: { project: ProjectItem }) {
                 >
                   GitHub Source ↗
                 </a>
+              )}
             </div>
           </div>
 
