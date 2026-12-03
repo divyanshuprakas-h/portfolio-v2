@@ -1,6 +1,30 @@
 export default function HeroMakerScene() {
   return (
-    <div className="relative flex h-[178px] w-full items-center justify-center overflow-hidden rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] sm:w-[310px]">
+    <a
+      href="/Divyanshu_Prakash_Resume.pdf"
+      download="Divyanshu_Prakash_Resume.pdf"
+      aria-label="Download Divyanshu Prakash Resume (PDF)"
+      className="group relative flex h-[178px] w-full cursor-pointer items-center justify-center overflow-hidden rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA] transition-colors hover:border-[#0D0D0D] sm:w-[310px]"
+    >
+      <span className="pointer-events-none absolute top-2.5 left-2.5 z-10 inline-flex items-center gap-1.5 rounded-full border border-[#D4D4D4] bg-white/95 px-2.5 py-1 text-[11px] font-medium tracking-[-0.01em] text-[#0D0D0D] transition-colors group-hover:border-[#0D0D0D] group-hover:bg-[#0D0D0D] group-hover:text-white">
+        <svg
+          width="11"
+          height="11"
+          viewBox="0 0 16 16"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M8 2.5V10.5M8 10.5L4.75 7.25M8 10.5L11.25 7.25M3 13.5H13"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+        <span>Download Resume</span>
+      </span>
+
       <svg
         viewBox="0 0 320 184"
         fill="none"
@@ -108,6 +132,6 @@ export default function HeroMakerScene() {
         <line x1="20" y1="146" x2="300" y2="146" stroke="#0D0D0D" strokeWidth="2" strokeLinecap="round" />
         <line x1="64" y1="156" x2="256" y2="156" stroke="#DCDCDC" strokeWidth="1.5" strokeLinecap="round" />
       </svg>
-    </div>
+    </a>
   );
 }
