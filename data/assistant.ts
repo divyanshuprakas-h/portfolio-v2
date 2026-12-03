@@ -164,6 +164,13 @@ const PORTFOLIO_KEYWORDS = [
   "skill",
   "skills",
   "tech",
+  "assignment",
+  "solver",
+  "fun",
+  "research",
+  "molecule",
+  "termux",
+  "private",
   "hi",
   "hello",
   "hey",
@@ -222,6 +229,14 @@ export function generateGroundedFallbackReply(input: string): string {
     const done = projects.filter((p) => p.status !== "In progress").map((p) => p.title);
     const todo = projects.filter((p) => p.status === "In progress").map((p) => p.title);
     return `Completed / Live (${done.length}): ${done.join(", ")}. Still in progress / hardware or deployment remaining (${todo.length}): ${todo.join(", ")}. See the Status list tab on /projects.`;
+  }
+
+  if (q.includes("assignment") || q.includes("solver") || q.includes("fun") || q.includes("termux")) {
+    return "Under Fun Projects, Divyanshu built Assignment Solver — an async FastAPI automation backend using Chrome124 curl_cffi TLS emulation, multi-key Gemini circuit-breaking with Groq failover, full coding + GitLab playground support, and Android Termux scripts. Its GitHub repo (divyanshuprakas-h/assignment-solver) is kept private for academic integrity.";
+  }
+
+  if (q.includes("research")) {
+    return "Divyanshu's Research section highlights three deeper R&D tracks: MicroTrace (single-molecule biophysics & anomalous diffusion modeling), ZenithOS (freestanding 64-bit x86_64 OS on Limine with Ring 3 & UART), and the Autonomous Drone (ISRO IROC Cube Orange + LiDAR + Kalman hover).";
   }
 
   if (q.includes("pcb") || q.includes("esc") || q.includes("stm32") || q.includes("kicad") || q.includes("flight")) {
