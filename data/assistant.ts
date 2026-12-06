@@ -171,6 +171,11 @@ const PORTFOLIO_KEYWORDS = [
   "molecule",
   "termux",
   "private",
+  "phaseguard",
+  "bec",
+  "iban",
+  "fraud",
+  "impersonation",
   "hi",
   "hello",
   "hey",
@@ -249,6 +254,10 @@ export function generateGroundedFallbackReply(input: string): string {
 
   if (q.includes("kubernetes") || q.includes("k8s") || q.includes("cncf") || q.includes("opensuse") || q.includes("talk") || q.includes("speaker") || q.includes("conference") || q.includes("membership")) {
     return "Divyanshu is an upstream Kubernetes (CNCF) contributor with 10+ merged PRs across SIG Node (DRA), API Server, and Scheduler, plus openSUSE India Community Lead and an openSUSE.Asia Summit 2026 speaker (Yogyakarta, Oct 2026).";
+  }
+
+  if (q.includes("phaseguard") || q.includes("bec") || q.includes("iban") || q.includes("fraud") || q.includes("impersonation")) {
+    return "PhaseGuard is Divyanshu's 4-phase BEC & vendor impersonation defense system (Next.js 15, Neon Postgres, RBAC, Zod). It pairs deterministic ISO 7064 Mod-97 IBAN checks, Damerau-Levenshtein/homoglyph domain forensics, static URL/attachment metadata inspection, and SSRF/privacy redaction with atomic human approvals and a 16-test security suite.";
   }
 
   if (q.includes("nyaya") || q.includes("microtrace") || q.includes("civic") || q.includes("buildx") || q.includes("rust")) {

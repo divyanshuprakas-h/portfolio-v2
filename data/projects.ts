@@ -343,6 +343,89 @@ int BPF_PROG(handle_switch, bool preempt, struct task_struct *prev) {
     ],
   },
   {
+    slug: "phaseguard",
+    title: "PhaseGuard — BEC & Email Fraud Defense",
+    kicker: "Next.js 15 · Neon Postgres · RBAC",
+    category: "ai-backend",
+    categoryLabel: "AI & Backend",
+    art: "rag",
+    image: "/projects/phaseguard.png",
+    year: "2026",
+    dateLabel: "December 5, 2026",
+    readingTime: "6 min read",
+    status: "In progress",
+    featured: false,
+    hasGuide: true,
+    shortDescription: "4-phase BEC & vendor impersonation defense with RBAC & forensics.",
+    guideSummary: "4-phase triage pipeline, deterministic IBAN/domain forensics, RBAC & redaction.",
+    tags: ["Next.js 15", "TypeScript", "Neon Postgres", "RBAC", "Zod", "SSRF Guard"],
+    repoUrl: "https://github.com/divyanshuprakas-h/phaseguard",
+    liveUrl: "https://phaseguard-eight.vercel.app/",
+    specs: [
+      { label: "Pipeline", value: "4-Phase Hybrid Triage" },
+      { label: "Database", value: "Neon Postgres (Single-Tenant)" },
+      { label: "Auth & RBAC", value: "scrypt + HttpOnly Sessions" },
+      { label: "Forensics", value: "ISO 7064 Mod-97 + Typo" },
+    ],
+    architectureFlow: [
+      "Dedup + Redact",
+      "Model A / Hints",
+      "Vendor & IBAN DB",
+      "Model B Guardrails",
+      "Policy + Audit",
+    ],
+    whatBroke:
+      "Early prototypes trusted caller-supplied SPF/DKIM passes, leaked IBAN digits into alerts, and could leave human-released approvals mislabeled as fake invoices. Hardening enforced gateway-only auth provenance, deterministic floor locks, atomic approvals, and fail-closed 32+ char webhook checks.",
+    codeFile: "phase3_guardrails.ts",
+    codeLang: "typescript",
+    codeSnippet: `const hasConfirmedThreat = phase2.deterministic_flags.some((f) =>
+  CONFIRMED_HIGH_RISK_FLAGS.has(f)
+);
+const enforcedScore = hasConfirmedThreat
+  ? Math.max(llmScore, baseDeterministic.calibrated_risk_score, 75)
+  : llmScore;
+const auditVerdict =
+  hasConfirmedThreat || enforcedScore >= 75 ? "quarantined" : d.audit_verdict;
+const classification = hasConfirmedThreat
+  ? baseDeterministic.calibrated_classification
+  : auditVerdict === "verified"
+    ? "verified_legitimate"
+    : d.calibrated_classification;`,
+    sections: [
+      {
+        id: "pipeline-architecture",
+        heading: "Four-phase hybrid BEC triage",
+        body: "PhaseGuard processes incoming messages through four deterministic-first stages backed by Neon Postgres: Phase 1 deduplicates by Message-ID and SHA-256 content hash while extracting financial cues and redacting IBANs, cards, and SSNs prior to AI calls; Phase 2 disambiguates vendors and executives via Damerau-Levenshtein edit distance, Unicode/digit confusable normalization, ISO 7064 Mod-97 IBAN validation, static URL inspection, and attachment metadata checks; Phase 3 validates Model B output with Zod and locks confirmed threats so AI leniency cannot downgrade them; Phase 4 writes atomic policy decisions and audit logs.",
+      },
+      {
+        id: "security-hardening",
+        heading: "Auth provenance, SSRF guards & atomic approvals",
+        body: "Every sensitive API route enforces server-side scrypt/SHA-256 session authentication, single-tenant RBAC across security_admin, security_analyst, and approver roles, and CSRF origin checks. Manual submissions never self-assert SPF/DKIM/DMARC pass status — gateway verification is granted only when Authentication-Results matches configured receiving MX hosts. Outbound webhooks and IMAP settings block private/reserved/metadata IPs, credentialed URLs, plain HTTP, and unsafe redirects, while concurrent approvals use conditional Postgres updates returning 409 Conflict once resolved.",
+      },
+      {
+        id: "honest-readiness",
+        heading: "What works today vs integration wiring left",
+        body: "Core security controls, deterministic forensics, RBAC, privacy redaction, static URL/attachment checks, and 16/16 automated unit/API route tests pass cleanly and are deployed to Vercel Preview. Production rollout (phaseguard-eight.vercel.app) and live Slack alerts, IMAP polling, n8n workflow activation, and multi-provider live LLM keys (OpenAI/Anthropic/Gemini or enabled Neon AI Gateway billing beyond deterministic fallback) still require configuring runtime secrets in Vercel.",
+      },
+    ],
+    completedItems: [
+      "scrypt auth, SHA-256 HttpOnly sessions, CSRF origin checks & single-tenant RBAC",
+      "Damerau-Levenshtein/homoglyph domain matching & ISO 7064 Mod-97 IBAN verification",
+      "Strict Zod schemas for Model A/B, privacy redaction, static URL/attachment checks & SSRF guards",
+      "Atomic human approval transitions, coherent classification/verdict mapping & 16/16 passing tests",
+    ],
+    todoItems: [
+      "Configure Vercel production admin bootstrap env vars, 32+ char webhook secret & isolated Preview DB",
+      "Enable live Slack webhook/bot credentials, IMAP inbox sync & active n8n ingestion workflow",
+      "Provide direct OpenAI/Anthropic/Gemini keys or enable Neon AI Gateway billing for live dual-model review",
+    ],
+    benchmarks: [
+      { stage: "Security test suite", latency: "448 ms", throughput: "16 / 16 tests", notes: "Auth, RBAC, SSRF, metrics" },
+      { stage: "IBAN validation", latency: "ISO 7064 Mod-97", throughput: "Deterministic", notes: "Cannot be downgraded by AI" },
+      { stage: "Outbound alerts", latency: "Masked IBAN/PII", throughput: "Redacted metadata", notes: "Raw content opt-in only" },
+    ],
+  },
+  {
     slug: "nyaya-legal-ai",
     title: "NYAYA — Legal AI Voice Counsel",
     kicker: "TypeScript · Voice Orb · AI",

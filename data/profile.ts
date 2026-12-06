@@ -148,7 +148,7 @@ export const profile = {
     {
       id: "youtube",
       label: "Build Notes",
-      handle: "15 engineering logs",
+      handle: "16 engineering logs",
       href: "/blog",
     },
   ] satisfies SocialLinkItem[],
